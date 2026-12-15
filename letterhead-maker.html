@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Letterhead Maker</title>
+<meta name="claude:search" content="A customisable letterhead maker. Upload a logo that shows clear in the header and as a blurred watermark in the page middle. Edit headline, sub headline, address, patrons, office bearers and add or remove posts. Inspired by association and club letterheads.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@400;600;700&family=Oswald:wght@400;600;700&family=Roboto+Slab:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Merriweather:wght@400;700&family=Cinzel:wght@400;600;700&family=Lora:wght@400;600;700&family=Bebas+Neue&family=Noto+Sans+Tamil:wght@400;600;700&family=Mukta+Malar:wght@400;600;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f4f8;--pn:#fff;--tx:#1c1e29;--bd:#d6d9e6;--ac:#3a4bb5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161c;--pn:#1f2029;--tx:#e9eaf2;--bd:#3a3c4c;--ac:#8c9bff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}
+.wrap{display:flex;gap:16px;padding:12px;align-items:flex-start}
+#panel{width:340px;flex:none;background:var(--pn);border:1px solid var(--bd);border-radius:12px;padding:14px;max-height:100vh;overflow:auto;position:sticky;top:8px}
+#stage{flex:1;min-width:0;overflow:hidden}
+h2{font-size:15px;margin:16px 0 6px;color:var(--ac)}
+h2:first-child{margin-top:0}
+label{display:block;font-size:12px;margin:8px 0 3px;opacity:.8}
+input[type=text],textarea,select{width:100%;padding:7px 8px;border:1px solid var(--bd);border-radius:7px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:70px;resize:vertical}
+input[type=range]{width:100%}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.box{border:1px solid var(--bd);border-radius:9px;padding:8px;margin:8px 0}
+button{padding:7px 10px;border-radius:7px;border:1px solid var(--ac);background:var(--ac);color:#fff;font:inherit;cursor:pointer}
+button.x{background:transparent;color:#c0392b;border-color:#c0392b;flex:none}
+button.g{background:transparent;color:var(--ac)}
+.hint{font-size:12px;opacity:.75;margin:6px 0}
+#fit{transform-origin:top left;width:794px}
+#page{width:794px;height:1123px;background:#fff;position:relative;overflow:hidden;color:#222;font-family:var(--bf,Arial),Helvetica,sans-serif;display:flex;flex-direction:column;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.hd{position:relative;display:flex;align-items:center;justify-content:center;padding:0 30px;height:100px}
+.hd,.st,.pt,.ld{flex:none}
+.hd .lg{position:absolute;left:30px;top:100px;transform:translateY(-50%);border-radius:50%;background:#fff;border:3px solid #fff;box-shadow:0 1px 7px rgba(0,0,0,.35);overflow:hidden;display:flex;align-items:center;justify-content:center;z-index:3}
+.hd .lg img{width:100%;height:100%;object-fit:contain}
+.ph{width:100%;height:100%;border:2px dashed #999;border-radius:50%;color:#888;font-size:11px;display:flex;align-items:center;justify-content:center}
+.hd .t{flex:1;text-align:center;color:#fff}
+.hd h1{margin:0;font-size:var(--hs,25px);font-family:var(--hf,inherit);letter-spacing:.3px;line-height:1.15}
+.hd .s{font-size:12px;margin-top:5px;opacity:.95}
+.st{text-align:center;font-size:12px;padding:9px 20px;line-height:1.5;color:#111;display:flex;flex-direction:column;justify-content:center}
+.pt{padding:7px 14px;text-align:center;font-size:11.5px;font-weight:600;border-bottom:1px solid #e3e3ee}
+.pt b{display:block;font-size:10.5px;font-style:italic;margin-bottom:3px}
+.pt span{margin:0 7px;white-space:nowrap}
+.ld{display:flex;justify-content:space-between;padding:9px 36px;border-bottom:2px solid #dfe2f2}
+.ld div{min-width:120px}
+.ld div:nth-child(2):not(:last-child){text-align:center}
+.ld div:last-child:not(:first-child){text-align:right}
+.tt{font-size:10.5px;font-weight:700;font-style:italic;text-transform:uppercase}
+.nm{font-size:14.5px;font-weight:700;margin-top:3px}
+.bd{display:flex;flex:1;min-height:0;position:relative}
+.sb{width:205px;flex:none;border-right:1px solid #dfe2f2;padding:14px 10px 10px 30px;overflow:hidden}
+.sb .tt{margin-top:18px}
+.sb .tt:first-child{margin-top:0}
+.sb .n{font-size:12.5px;font-weight:700;margin-top:9px;line-height:1.1}
+.mn{flex:1;padding:18px 36px;position:relative}
+.wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:0;pointer-events:none}
+.wm img{width:300px;max-height:300px;object-fit:contain;display:block}
+.sb,.mn,.ld,.pt{position:relative;z-index:1}
+.dt{font-size:12px;text-align:right}
+.tabs{display:none}
+@media (max-width:900px){.wrap{flex-direction:column;padding:8px}#panel{width:100%;position:static;max-height:none}#stage{width:100%}.tabs{display:flex;gap:8px;padding:8px 8px 0;position:sticky;top:0;z-index:5;background:var(--bg)}.tabs button{flex:1;background:transparent;color:var(--ac);padding:10px}.tabs button.on{background:var(--ac);color:#fff}body.pv #panel{display:none}body:not(.pv) #stage{display:none}input,textarea,select{font-size:16px!important}input[type=color]{width:100%;height:36px}}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}#panel{display:none}.tabs{display:none!important}#stage{display:block!important}.wrap{padding:0;display:block}#fit{transform:none!important;height:auto!important}#page{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="tabs"><button data-t="edit" class="on">✏️ Edit</button><button data-t="pv">👁 Preview</button></div>
+<div class="wrap">
+<div id="panel"></div>
+<div id="stage"><div id="fit"><div id="page"></div></div></div>
+</div>
+<script>
+var KEY="letterhead_v1";
+var DEF={logo:"",logoSize:84,hFont:"Arial",bFont:"Arial",hSize:25,wmOn:true,wmOpacity:0.12,wmBlur:2,
+headline:"MADURAI DISTRICT BADMINTON ASSOCIATION",
+sub:"AFFILIATED TO THE TAMILNADU BADMINTON ASSOCIATION (Regd.)",
+address:"#8, Nehru Nagar 6th Street, Meenakshi Road, TVS Nagar, Madurai - 625 003",
+contact:"Mobile : 98438 99999  •  E-mail : mdbamadurai@gmail.com",
+dateLabel:"Date :",
+headBg:"#4a56b8",stripBg:"#d6f1f5",tcol:"#2b3a9c",ncol:"#b03030",
+patronsTitle:"PATRONS",
+patrons:"Mr. T.R. Kannan,\nMr. R. Dinesh,\nMr. N.B.R. Raghavan,\nMr. V. Neethi Mohan,\nMr. PRP. Senthil Kumar",
+leaders:[{t:"Senior President",n:"Mr. G. Gopalakrishnan"},{t:"President",n:"Mr. S. Balasubramani"},{t:"Secretary",n:"Mr. S. Ramakrishnan"}],
+sections:[
+{t:"Joint Secretary",names:"Mr. M. Aravind Kumar\nMr. Sikandar Basha"},
+{t:"Treasurer",names:"Mr. Karthik Arun"},
+{t:"Vice - Presidents",names:"Mr. Michael Chatlier\nMr. K. Nagaraj\nMr. B. Ramesh\nMr. Rajkumar David\nMr. P. Baskar\nDr. P. Lenin Muthuraj\nMr. N. Venkatesh\nMr. T. Saravanan\nMr. K S Presath"},
+{t:"EC Members",names:"Mr. K. Madhan\nMr. R.S. Pandian\nMr. M.M. Jeeva Kumar\nMr. Saravanan Ambalam\nMr. D. Jayaprakash\nMr. Thirumurugan\nMr. M. Thiagarajan\nMr. Ram Ditto\nMr. Mahesh Chabbaria\nMr. M. Shibu Kumar"}]};
+var D=JSON.parse(JSON.stringify(DEF));
+try{var sv=localStorage.getItem(KEY);if(sv){D=Object.assign(D,JSON.parse(sv));}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function lines(s){return String(s||"").split("\n").map(function(x){return x.trim();}).filter(Boolean);}
+
+function page(){
+var L=D.logo?'<img src="'+D.logo+'" alt="">':'<div class="ph">LOGO</div>';
+var pl0=(D.logoSize+46)+'px';var h='<div class="hd" style="background:'+D.headBg+';padding-left:'+pl0+'"><div class="lg" style="width:'+D.logoSize+'px;height:'+D.logoSize+'px">'+L+'</div><div class="t"><h1>'+esc(D.headline)+'</h1><div class="s">'+esc(D.sub)+'</div></div></div>';
+h+='<div class="st" style="background:'+D.stripBg+';padding-left:'+pl0+';min-height:'+Math.round(D.logoSize/2+14)+'px"><div>'+esc(D.address)+'</div><div>'+esc(D.contact)+'</div></div>';
+var pl=lines(D.patrons);
+if(pl.length){h+='<div class="pt"><b style="color:'+D.tcol+'">'+esc(D.patronsTitle)+'</b>'+pl.map(function(p){return '<span style="color:'+D.ncol+'">'+esc(p)+'</span>';}).join("")+'</div>';}
+if(D.leaders.length){h+='<div class="ld">'+D.leaders.map(function(x){return '<div><div class="tt" style="color:'+D.tcol+'">'+esc(x.t)+'</div><div class="nm" style="color:'+D.ncol+'">'+esc(x.n)+'</div></div>';}).join("")+'</div>';}
+var sb=D.sections.map(function(s){return '<div class="tt" style="color:'+D.tcol+'">'+esc(s.t)+'</div>'+lines(s.names).map(function(n){return '<div class="n" style="color:'+D.ncol+'">'+esc(n)+'</div>';}).join("");}).join("");
+var wm=(D.logo&&D.wmOn)?'<div class="wm" style="opacity:'+D.wmOpacity+';filter:blur('+D.wmBlur+'px)"><img src="'+D.logo+'" alt=""></div>':'';
+h+='<div class="bd">'+wm+'<div class="sb">'+sb+'</div><div class="mn"><div class="dt">'+esc(D.dateLabel)+'</div></div></div>';
+var pg=document.getElementById("page");pg.innerHTML=h;pg.style.setProperty("--hf",ff(D.hFont));pg.style.setProperty("--bf",ff(D.bFont));pg.style.setProperty("--hs",D.hSize+"px");
+fit();
+}
+function fit(){
+var st=document.getElementById("stage"),f=document.getElementById("fit");
+var s=Math.min(1,(st.clientWidth||794)/794);
+f.style.transform="scale("+s+")";
+st.style.height=(1123*s+4)+"px";
+}
+window.addEventListener("resize",fit);
+
+var FONTS=["Arial","Poppins","Montserrat","Oswald","Roboto Slab","Playfair Display","Merriweather","Cinzel","Lora","Bebas Neue","Noto Sans Tamil","Mukta Malar"];
+var SERIF=["Roboto Slab","Playfair Display","Merriweather","Cinzel","Lora"];
+function ff(n){return "'"+n+"',"+(SERIF.indexOf(n)>-1?"Georgia,serif":"Arial,sans-serif");}
+function fsel(k){return '<select data-k="'+k+'">'+FONTS.map(function(n){return '<option'+(D[k]===n?' selected':'')+'>'+n+'</option>';}).join("")+'</select>';}
+function fontBlock(){return '<h2>Fonts</h2><label>Headline font</label>'+fsel("hFont")+'<label>Headline size</label><input type="range" min="14" max="36" value="'+D.hSize+'" data-k="hSize" data-num="1"><label>Other text font (names, posts, address)</label>'+fsel("bFont");}
+function panel(){
+var p='<h2>1. Logo</h2><input type="file" id="lf" accept="image/*"><div class="hint">Logo header la clear ah varum. Middle la blur watermark ah varum.</div>';
+p+='<label>Header logo size: '+D.logoSize+'px</label><input type="range" min="50" max="120" value="'+D.logoSize+'" data-k="logoSize" data-num="1">';
+p+='<label><input type="checkbox" data-k="wmOn"'+(D.wmOn?" checked":"")+'> Middle blur watermark</label>';
+p+='<label>Watermark visibility</label><input type="range" min="0.03" max="0.4" step="0.01" value="'+D.wmOpacity+'" data-k="wmOpacity" data-num="1">';
+p+='<label>Watermark blur</label><input type="range" min="0" max="10" step="0.5" value="'+D.wmBlur+'" data-k="wmBlur" data-num="1">';
+p+='<h2>2. Headline &amp; address</h2>';
+p+='<label>Headline</label><input type="text" data-k="headline" value="'+esc(D.headline)+'">';
+p+='<label>Sub headline</label><input type="text" data-k="sub" value="'+esc(D.sub)+'">';
+p+='<label>Address</label><input type="text" data-k="address" value="'+esc(D.address)+'">';
+p+='<label>Mobile / E-mail line</label><input type="text" data-k="contact" value="'+esc(D.contact)+'">';
+p+='<label>Date label (blank na remove aagum)</label><input type="text" data-k="dateLabel" value="'+esc(D.dateLabel)+'">';
+p+=fontBlock();p+='<h2>3. Colours</h2><div class="row"><div><label>Header</label><input type="color" data-k="headBg" value="'+D.headBg+'"></div><div><label>Address bar</label><input type="color" data-k="stripBg" value="'+D.stripBg+'"></div><div><label>Titles</label><input type="color" data-k="tcol" value="'+D.tcol+'"></div><div><label>Names</label><input type="color" data-k="ncol" value="'+D.ncol+'"></div></div>';
+p+='<h2>4. Patrons</h2><label>Heading</label><input type="text" data-k="patronsTitle" value="'+esc(D.patronsTitle)+'"><label>Names (oru line ku oru per)</label><textarea data-k="patrons">'+esc(D.patrons)+'</textarea>';
+p+='<h2>5. Top posts (Senior President, President, Secretary...)</h2>';
+D.leaders.forEach(function(x,i){p+='<div class="box"><div class="row"><input type="text" placeholder="Post" data-l="'+i+'" data-f="t" value="'+esc(x.t)+'"><button class="x" data-dl="'+i+'">✕</button></div><input type="text" placeholder="Name" style="margin-top:6px" data-l="'+i+'" data-f="n" value="'+esc(x.n)+'"></div>';});
+p+='<button class="g" id="addL">+ Add top post</button>';
+p+='<h2>6. Left side posts</h2><div class="hint">Joint Secretary, Treasurer, Vice-Presidents, EC Members... yethu venalum add pannalam.</div>';
+D.sections.forEach(function(s,i){p+='<div class="box"><div class="row"><input type="text" placeholder="Post name" data-s="'+i+'" data-f="t" value="'+esc(s.t)+'"><button class="x" data-ds="'+i+'">✕</button></div><textarea style="margin-top:6px" placeholder="Names (oru line ku oru per)" data-s="'+i+'" data-f="names">'+esc(s.names)+'</textarea></div>';});
+p+='<button class="g" id="addS">+ Add new post</button>';
+p+='<h2>7. Print / PDF</h2><div class="hint">Page-oda top la irukra <b>Export → PDF</b> use pannunga.</div><button class="g" id="rst">Reset to sample</button>';
+document.getElementById("panel").innerHTML=p;
+}
+var P=document.getElementById("panel");
+P.addEventListener("input",function(e){
+var t=e.target;
+if(t.id==="lf")return;
+if(t.dataset.k){var v=t.type==="checkbox"?t.checked:t.value;if(t.dataset.num)v=parseFloat(v);D[t.dataset.k]=v;if(t.type==="range"){var lb=t.previousElementSibling;if(lb&&t.dataset.k==="logoSize")lb.textContent="Header logo size: "+v+"px";}}
+else if(t.dataset.l!==undefined){D.leaders[+t.dataset.l][t.dataset.f]=t.value;}
+else if(t.dataset.s!==undefined){D.sections[+t.dataset.s][t.dataset.f]=t.value;}
+save();page();
+});
+P.addEventListener("change",function(e){
+if(e.target.id==="lf"){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){shrink(r.result);};r.readAsDataURL(f);}
+});
+function shrink(src){
+var im=new Image();im.onload=function(){
+var m=600,w=im.width,h=im.height,k=Math.min(1,m/Math.max(w,h));
+var c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);
+c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+D.logo=c.toDataURL("image/png");save();page();};
+im.src=src;}
+P.addEventListener("click",function(e){
+var t=e.target;
+if(t.dataset.dl!==undefined){D.leaders.splice(+t.dataset.dl,1);}
+else if(t.dataset.ds!==undefined){D.sections.splice(+t.dataset.ds,1);}
+else if(t.id==="addL"){D.leaders.push({t:"New Post",n:"Mr. Name"});}
+else if(t.id==="addS"){D.sections.push({t:"New Post",names:"Mr. Name"});}
+else if(t.id==="rst"){D=JSON.parse(JSON.stringify(DEF));}
+else return;
+save();panel();page();
+});
+document.querySelector(".tabs").addEventListener("click",function(e){var t=e.target.dataset.t;if(!t)return;document.body.classList.toggle("pv",t==="pv");var bs=document.querySelectorAll(".tabs button");for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",bs[i].dataset.t===t);setTimeout(fit,0);window.scrollTo(0,0);});
+panel();page();
+</script>
+</body>
+</html>
