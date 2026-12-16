@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Letterhead Maker</title>
-<meta name="claude:search" content="A customisable letterhead maker. Upload a logo that shows clear in the header and as a blurred watermark in the page middle. Edit headline, sub headline, address, patrons, office bearers and add or remove posts. Inspired by association and club letterheads.">
+<meta name="claude:search" content="A customisable letterhead maker. Upload a logo that shows clear in the header and as a blurred watermark in the page middle. Edit headline, sub headline, address, patrons, office bearers and add or remove posts. Has a centre text editor with bold, fonts and alignment, and an image download. Inspired by association and club letterheads.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@400;600;700&family=Oswald:wght@400;600;700&family=Roboto+Slab:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Merriweather:wght@400;700&family=Cinzel:wght@400;600;700&family=Lora:wght@400;600;700&family=Bebas+Neue&family=Noto+Sans+Tamil:wght@400;600;700&family=Mukta+Malar:wght@400;600;700&display=swap">
 <style>
@@ -57,21 +57,30 @@ button.g{background:transparent;color:var(--ac)}
 .wm img{width:300px;max-height:300px;object-fit:contain;display:block}
 .sb,.mn,.ld,.pt{position:relative;z-index:1}
 .dt{font-size:12px;text-align:right}
+.mn{overflow:hidden}
+.ct{margin-top:14px;text-align:justify;word-wrap:break-word;color:#111}
+.ct div{min-height:1em}
+.tb{display:flex;gap:6px;margin:6px 0}
+.tb button{flex:1;padding:8px 4px}
+.ed{min-height:170px;max-height:320px;overflow:auto;border:1px solid var(--bd);border-radius:8px;padding:8px;background:#fff;color:#111;margin-top:8px;line-height:1.5;outline:none;font-size:14px}
+.ed:empty:before{content:attr(data-ph);color:#888}
 .tabs{display:none}
 @media (max-width:900px){.wrap{flex-direction:column;padding:8px}#panel{width:100%;position:static;max-height:none}#stage{width:100%}.tabs{display:flex;gap:8px;padding:8px 8px 0;position:sticky;top:0;z-index:5;background:var(--bg)}.tabs button{flex:1;background:transparent;color:var(--ac);padding:10px}.tabs button.on{background:var(--ac);color:#fff}body.pv #panel{display:none}body:not(.pv) #stage{display:none}input,textarea,select{font-size:16px!important}input[type=color]{width:100%;height:36px}}
 @page{size:A4;margin:0}
 @media print{body{background:#fff}#panel{display:none}.tabs{display:none!important}#stage{display:block!important}.wrap{padding:0;display:block}#fit{transform:none!important;height:auto!important}#page{box-shadow:none}}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body>
-<div class="tabs"><button data-t="edit" class="on">✏️ Edit</button><button data-t="pv">👁 Preview</button></div>
+<div id="ov" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);z-index:99;overflow:auto;padding:16px;text-align:center"></div>
+<div class="tabs"><button data-t="edit" class="on">✏️ Edit</button><button data-t="pv">👁 Preview</button><button data-t="dl">⬇ Image</button></div>
 <div class="wrap">
 <div id="panel"></div>
 <div id="stage"><div id="fit"><div id="page"></div></div></div>
 </div>
 <script>
 var KEY="letterhead_v1";
-var DEF={logo:"",logoSize:84,hFont:"Arial",bFont:"Arial",hSize:25,wmOn:true,wmOpacity:0.12,wmBlur:2,
+var DEF={logo:"",logoSize:84,hFont:"Arial",bFont:"Arial",hSize:25,cSize:13,cLine:1.6,content:"",wmOn:true,wmOpacity:0.12,wmBlur:2,
 headline:"MADURAI DISTRICT BADMINTON ASSOCIATION",
 sub:"AFFILIATED TO THE TAMILNADU BADMINTON ASSOCIATION (Regd.)",
 address:"#8, Nehru Nagar 6th Street, Meenakshi Road, TVS Nagar, Madurai - 625 003",
@@ -101,7 +110,7 @@ if(pl.length){h+='<div class="pt"><b style="color:'+D.tcol+'">'+esc(D.patronsTit
 if(D.leaders.length){h+='<div class="ld">'+D.leaders.map(function(x){return '<div><div class="tt" style="color:'+D.tcol+'">'+esc(x.t)+'</div><div class="nm" style="color:'+D.ncol+'">'+esc(x.n)+'</div></div>';}).join("")+'</div>';}
 var sb=D.sections.map(function(s){return '<div class="tt" style="color:'+D.tcol+'">'+esc(s.t)+'</div>'+lines(s.names).map(function(n){return '<div class="n" style="color:'+D.ncol+'">'+esc(n)+'</div>';}).join("");}).join("");
 var wm=(D.logo&&D.wmOn)?'<div class="wm" style="opacity:'+D.wmOpacity+';filter:blur('+D.wmBlur+'px)"><img src="'+D.logo+'" alt=""></div>':'';
-h+='<div class="bd">'+wm+'<div class="sb">'+sb+'</div><div class="mn"><div class="dt">'+esc(D.dateLabel)+'</div></div></div>';
+h+='<div class="bd">'+wm+'<div class="sb">'+sb+'</div><div class="mn"><div class="dt">'+esc(D.dateLabel)+'</div><div class="ct" style="font-size:'+D.cSize+'px;line-height:'+D.cLine+'">'+(D.content||'')+'</div></div></div>';
 var pg=document.getElementById("page");pg.innerHTML=h;pg.style.setProperty("--hf",ff(D.hFont));pg.style.setProperty("--bf",ff(D.bFont));pg.style.setProperty("--hs",D.hSize+"px");
 fit();
 }
@@ -119,7 +128,7 @@ function ff(n){return "'"+n+"',"+(SERIF.indexOf(n)>-1?"Georgia,serif":"Arial,san
 function fsel(k){return '<select data-k="'+k+'">'+FONTS.map(function(n){return '<option'+(D[k]===n?' selected':'')+'>'+n+'</option>';}).join("")+'</select>';}
 function fontBlock(){return '<h2>Fonts</h2><label>Headline font</label>'+fsel("hFont")+'<label>Headline size</label><input type="range" min="14" max="36" value="'+D.hSize+'" data-k="hSize" data-num="1"><label>Other text font (names, posts, address)</label>'+fsel("bFont");}
 function panel(){
-var p='<h2>1. Logo</h2><input type="file" id="lf" accept="image/*"><div class="hint">Logo header la clear ah varum. Middle la blur watermark ah varum.</div>';
+var p='<div class="row"><button id="dl">⬇ Download Image</button><button class="g" id="pr">Print / PDF</button></div><h2>1. Logo</h2><input type="file" id="lf" accept="image/*"><div class="hint">Logo header la clear ah varum. Middle la blur watermark ah varum.</div>';
 p+='<label>Header logo size: '+D.logoSize+'px</label><input type="range" min="50" max="120" value="'+D.logoSize+'" data-k="logoSize" data-num="1">';
 p+='<label><input type="checkbox" data-k="wmOn"'+(D.wmOn?" checked":"")+'> Middle blur watermark</label>';
 p+='<label>Watermark visibility</label><input type="range" min="0.03" max="0.4" step="0.01" value="'+D.wmOpacity+'" data-k="wmOpacity" data-num="1">';
@@ -138,12 +147,13 @@ p+='<button class="g" id="addL">+ Add top post</button>';
 p+='<h2>6. Left side posts</h2><div class="hint">Joint Secretary, Treasurer, Vice-Presidents, EC Members... yethu venalum add pannalam.</div>';
 D.sections.forEach(function(s,i){p+='<div class="box"><div class="row"><input type="text" placeholder="Post name" data-s="'+i+'" data-f="t" value="'+esc(s.t)+'"><button class="x" data-ds="'+i+'">✕</button></div><textarea style="margin-top:6px" placeholder="Names (oru line ku oru per)" data-s="'+i+'" data-f="names">'+esc(s.names)+'</textarea></div>';});
 p+='<button class="g" id="addS">+ Add new post</button>';
-p+='<h2>7. Print / PDF</h2><div class="hint">Page-oda top la irukra <b>Export → PDF</b> use pannunga.</div><button class="g" id="rst">Reset to sample</button>';
-document.getElementById("panel").innerHTML=p;
+p+='<h2>7. Center content (letter text)</h2><div class="hint">Inga text paste pannunga. Text select panni B / align click pannunga. Select pannala na ellaa text-kum apply aagum.</div><div class="tb"><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button></div><div class="tb"><button data-cmd="justifyLeft">Left</button><button data-cmd="justifyCenter">Center</button><button data-cmd="justifyRight">Right</button><button data-cmd="justifyFull">Justify</button></div><select id="cf"><option value="">Font change...</option>'+FONTS.map(function(n){return '<option>'+n+'</option>';}).join('')+'</select><div id="ed" class="ed" contenteditable="true" data-ph="Inga letter text paste pannunga..."></div><label>Text size</label><input type="range" min="10" max="22" step="0.5" value="'+D.cSize+'" data-k="cSize" data-num="1"><label>Line spacing</label><input type="range" min="1.1" max="2.2" step="0.1" value="'+D.cLine+'" data-k="cLine" data-num="1">';p+='<h2>8. Reset</h2><div style="display:none"><div class="hint">Page-oda top la irukra <b>Export → PDF</b> use pannunga.</div></div><button class="g" id="rst">Reset to sample</button>';
+document.getElementById("panel").innerHTML=p;document.getElementById("ed").innerHTML=D.content||'';
 }
 var P=document.getElementById("panel");
 P.addEventListener("input",function(e){
 var t=e.target;
+if(t.id==="ed"){D.content=t.innerHTML;save();page();return;}
 if(t.id==="lf")return;
 if(t.dataset.k){var v=t.type==="checkbox"?t.checked:t.value;if(t.dataset.num)v=parseFloat(v);D[t.dataset.k]=v;if(t.type==="range"){var lb=t.previousElementSibling;if(lb&&t.dataset.k==="logoSize")lb.textContent="Header logo size: "+v+"px";}}
 else if(t.dataset.l!==undefined){D.leaders[+t.dataset.l][t.dataset.f]=t.value;}
@@ -170,7 +180,18 @@ else if(t.id==="rst"){D=JSON.parse(JSON.stringify(DEF));}
 else return;
 save();panel();page();
 });
-document.querySelector(".tabs").addEventListener("click",function(e){var t=e.target.dataset.t;if(!t)return;document.body.classList.toggle("pv",t==="pv");var bs=document.querySelectorAll(".tabs button");for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",bs[i].dataset.t===t);setTimeout(fit,0);window.scrollTo(0,0);});
+document.querySelector(".tabs").addEventListener("click",function(e){var t=e.target.dataset.t;if(!t)return;if(t==="dl"){dl();return;}document.body.classList.toggle("pv",t==="pv");var bs=document.querySelectorAll(".tabs button");for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",bs[i].dataset.t===t);setTimeout(fit,0);window.scrollTo(0,0);});
+var saved=null;
+document.addEventListener('selectionchange',function(){var ed=document.getElementById('ed'),s=window.getSelection();if(ed&&s.rangeCount&&ed.contains(s.anchorNode))saved=s.getRangeAt(0).cloneRange();});
+function cmd(c,v){var ed=document.getElementById('ed');if(!ed)return;ed.focus();var s=window.getSelection();if(saved){s.removeAllRanges();s.addRange(saved);}var auto=false;if(!s.rangeCount||s.isCollapsed||!ed.contains(s.anchorNode)){var r=document.createRange();r.selectNodeContents(ed);s.removeAllRanges();s.addRange(r);auto=true;}document.execCommand('styleWithCSS',false,true);document.execCommand(c,false,v||null);if(auto)s.collapseToEnd();D.content=ed.innerHTML;save();page();}
+P.addEventListener('mousedown',function(e){if(e.target.closest('[data-cmd]'))e.preventDefault();});
+P.addEventListener('click',function(e){var b=e.target.closest('[data-cmd]');if(b){cmd(b.dataset.cmd);return;}if(e.target.id==='dl')dl();else if(e.target.id==='pr')window.print();});
+P.addEventListener('change',function(e){if(e.target.id==='cf'&&e.target.value){cmd('fontName',e.target.value);e.target.selectedIndex=0;}});
+P.addEventListener('paste',function(e){var ed=document.getElementById('ed');if(!ed||!ed.contains(e.target))return;e.preventDefault();var t=(e.clipboardData||window.clipboardData).getData('text/plain').replace(/\r/g,'');var h=t.split('\n').map(function(l){return '<div>'+(l.trim()?esc(l):'<br>')+'</div>';}).join('');document.execCommand('insertHTML',false,h);D.content=ed.innerHTML;save();page();});
+function msg(t){return '<div style="color:#fff;padding:30px">'+t+'</div><button id="cl">Close</button>';}
+function blurLogo(cb){if(!D.logo||!D.wmOn){cb(null);return;}var im=new Image();im.onload=function(){var pad=Math.ceil(D.wmBlur*3),c=document.createElement('canvas');c.width=im.width+pad*2;c.height=im.height+pad*2;var x=c.getContext('2d');x.filter='blur('+(D.wmBlur*Math.max(1,im.width/300))+'px)';x.drawImage(im,pad,pad);cb({url:c.toDataURL('image/png'),width:300*c.width/im.width});};im.onerror=function(){cb(null);};im.src=D.logo;}
+function dl(){var ov=document.getElementById('ov');ov.style.display='block';ov.innerHTML=msg('Image ready aagudhu, konjam wait pannunga...');if(!window.html2canvas){ov.innerHTML=msg('Image tool load aagala. Internet check panni thirumba try pannunga.');return;}blurLogo(function(w){var fr=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();fr.then(function(){return html2canvas(document.getElementById('page'),{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:1200,onclone:function(d){d.getElementById('fit').style.transform='none';var s=d.getElementById('stage');s.style.display='block';s.style.height='auto';var im=d.querySelector('.wm img');if(w&&im){im.src=w.url;im.style.width=w.width+'px';im.style.maxHeight='none';d.querySelector('.wm').style.filter='none';}}});}).then(function(c){var u=c.toDataURL('image/png');ov.innerHTML='<div style="color:#fff;margin-bottom:10px">Download click pannunga. Phone la na image-a long press panni Save pannalam.</div><a download="letterhead.png" href="'+u+'" style="display:inline-block;background:#3a4bb5;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;margin:0 6px 12px">⬇ Download PNG</a><button id="cl">Close</button><br><img src="'+u+'" style="max-width:100%;max-height:80vh;background:#fff">';}).catch(function(){ov.innerHTML=msg('Image create aagala. Thirumba try pannunga.');});});}
+document.getElementById('ov').addEventListener('click',function(e){if(e.target.id==='cl')this.style.display='none';});
 panel();page();
 </script>
 </body>
