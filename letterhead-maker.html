@@ -66,6 +66,44 @@ button.g{background:transparent;color:var(--ac)}
 .tb button{flex:1;padding:8px 4px}
 .ed{min-height:170px;max-height:320px;overflow:auto;border:1px solid var(--bd);border-radius:8px;padding:8px;background:#fff;color:#111;margin-top:8px;line-height:1.5;outline:none;font-size:14px}
 .ed:empty:before{content:attr(data-ph);color:#888}
+.hd2{position:relative;display:flex;align-items:center;padding:0 24px 0 30px;overflow:hidden;flex:none}
+.hd2 .sw{position:absolute;right:0;bottom:0;width:62%;height:62px}
+.lgw{position:relative;flex:none;margin-right:26px;z-index:2}
+.ring{position:absolute;left:-7px;top:-7px;right:-7px;bottom:-7px;border:3px solid #d4a017;border-radius:50%}
+.hd2 .lg{width:100%;height:100%;border-radius:50%;background:#fff;border:3px solid #fff;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hd2 .lg img{width:100%;height:100%;object-fit:contain}
+.vl{width:2px;height:96px;background:#d4a017;margin-right:22px;flex:none;position:relative;z-index:2}
+.t2{position:relative;z-index:2;flex:1;min-width:0}
+.h1{color:#fff;font-family:var(--hf);font-size:var(--hs);font-weight:800;line-height:1.1}
+.h2{color:#f5b50a;font-family:var(--hf);font-size:var(--hs);font-weight:800;line-height:1.1}
+.pl{display:inline-block;margin-top:9px;background:#fff;color:#16398a;border-radius:14px;padding:3px 14px;font-size:11px;font-weight:700}
+.ad{flex:none;padding:7px 20px;text-align:center;color:#111;font-size:13px;font-weight:600}
+.ar{display:flex;align-items:center;justify-content:center;gap:8px}
+.ac{font-size:11.5px;margin-top:2px}
+.pat{flex:none;padding:8px 20px 10px;text-align:center;border-bottom:2px solid #d4a017;position:relative;z-index:1}
+.bw{display:flex;align-items:center;justify-content:center}
+.gl{flex:1;height:2px;background:linear-gradient(90deg,transparent,#d4a017);margin:0 12px}
+.gl.r{background:linear-gradient(270deg,transparent,#d4a017)}
+.bdg,.rb{display:inline-block;color:#fff;font-weight:700;text-transform:uppercase;transform:skewX(-14deg)}
+.bdg{font-size:13px;padding:3px 34px}
+.rb{font-size:12px;padding:3px 26px}
+.bdg b,.rb b,.sh b{display:inline-block;transform:skewX(14deg);font-weight:700}
+.pn{margin-top:4px}
+.pp{display:inline-block;background:#fff8e6;border:2px solid #d9a521;border-radius:26px;padding:4px 30px;font-weight:800;margin:4px 6px;box-shadow:0 2px 3px rgba(0,0,0,.2)}
+.ld2{flex:none;display:flex;padding:10px 0;border-bottom:2px solid #d4a017;background:linear-gradient(#f2f8fd,#dcecf8);position:relative;z-index:1}
+.li{flex:1;min-width:0;text-align:center;padding:0 8px}
+.li+.li{border-left:1.5px solid #1d4fb8}
+.ln{font-size:17px;font-weight:800;margin-top:6px}
+.sb{width:215px;border-right:2px solid #1d4fb8;padding:14px 10px 8px 22px}
+.sh{color:#fff;font-weight:700;font-size:12.5px;text-transform:uppercase;padding:4px 10px;margin-left:-8px;margin-right:6px;transform:skewX(-14deg);transform-origin:left center}
+.sh b{transform:skewX(14deg)}
+.sn{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;line-height:1.25;margin:5px 0 5px 4px;color:#111}
+.sn i{width:7px;height:7px;flex:none}
+.sp{border-bottom:1.5px solid #d4a017;margin:10px 0 12px}
+.dt{font-size:13px;font-weight:600;text-align:right}
+.dln{display:inline-block;width:110px;border-bottom:1px solid #222}
+.ft{position:absolute;left:0;bottom:0;width:100%;height:60px;z-index:2}
+.bd{padding-bottom:50px}
 .tabs{display:none}
 @media (max-width:900px){.wrap{flex-direction:column;padding:8px}#panel{width:100%;position:static;max-height:none}#stage{width:100%}.tabs{display:flex;gap:8px;padding:8px 8px 0;position:sticky;top:0;z-index:5;background:var(--bg)}.tabs button{flex:1;background:transparent;color:var(--ac);padding:10px}.tabs button.on{background:var(--ac);color:#fff}body.pv #panel{display:none}body:not(.pv) #stage{display:none}input,textarea,select{font-size:16px!important}input[type=color]{width:100%;height:36px}}
 @page{size:A4;margin:0}
@@ -81,7 +119,7 @@ button.g{background:transparent;color:var(--ac)}
 <div id="stage"><div id="fit"><div id="page"></div></div></div>
 </div>
 <script>
-var KEY="letterhead_v1";
+var KEY="letterhead_v2";
 var DEF={logo:"",logoSize:84,hFont:"Arial",bFont:"Arial",hSize:25,cSize:13,cLine:1.6,content:"",wmOn:true,wmOpacity:0.12,wmBlur:2,
 headline:"MADURAI DISTRICT BADMINTON ASSOCIATION",
 sub:"AFFILIATED TO THE TAMILNADU BADMINTON ASSOCIATION (Regd.)",
@@ -97,6 +135,7 @@ sections:[
 {t:"Treasurer",names:"Mr. Karthik Arun"},
 {t:"Vice - Presidents",names:"Mr. Michael Chatlier\nMr. K. Nagaraj\nMr. B. Ramesh\nMr. Rajkumar David\nMr. P. Baskar\nDr. P. Lenin Muthuraj\nMr. N. Venkatesh\nMr. T. Saravanan\nMr. K S Presath"},
 {t:"EC Members",names:"Mr. K. Madhan\nMr. R.S. Pandian\nMr. M.M. Jeeva Kumar\nMr. Saravanan Ambalam\nMr. D. Jayaprakash\nMr. Thirumurugan\nMr. M. Thiagarajan\nMr. Ram Ditto\nMr. Mahesh Chabbaria\nMr. M. Shibu Kumar"}]};
+Object.assign(DEF,{logoSize:140,hFont:"Poppins",bFont:"Poppins",hSize:30,wmOpacity:0.14,wmBlur:1.5,h1:"PERAMBALUR DISTRICT",h2:"BADMINTON ASSOCIATION",sub:"AFFILIATED TO THE TAMILNADU BADMINTON ASSOCIATION (Regd.)",address:"55C, Gounderpalayam, Malayalapatti, Perambalur (Dt), Tamil Nadu – 621103.",contact:"",dateLabel:"Date :",headBg:"#0a2463",stripBg:"#cfe6f6",tcol:"#1d4fb8",ncol:"#8b1a1a",patronsTitle:"PATRON",patrons:"Dato Pradeesh Kumar",leaders:[{t:"President",n:"Mr. Govindaraj K"},{t:"Secretary",n:"Mr. C. Logesh"},{t:"Treasurer",n:"Mr. Saravanan R"}],sections:[{t:"Joint Secretary",names:"Mr. Vinoth Kumar S"},{t:"Vice Presidents",names:"Mr. Karthikeyan T\nMr. Govindharaj S\nMr. Ranjith D"},{t:"Executive Committee Members",names:"Mr. M. Aravind Kumar\nMr. Sikandar Basha\nMr. Karthik Arun\nMr. Michael Chattier\nMr. K. Nagaraj\nMr. B. Ramesh\nMr. Rajkumar David\nMr. P. Baskar\nDr. P. Lenin Muthuraj\nMr. N. Venkatesh\nMr. T. Saravanan\nMr. K S Presath\nMr. K. Madhan\nMr. R.S. Pandian\nMr. M.M. Jeeva Kumar\nMr. Saravanan Ambalam\nMr. D. Jayaprakash\nMr. Thirumurugan\nMr. M. Thiagarajan\nMr. Ram Ditto\nMr. Mahesh Chabbaria\nMr. M. Shibu Kumar"}]});
 var D=JSON.parse(JSON.stringify(DEF));
 try{var sv=localStorage.getItem(KEY);if(sv){D=Object.assign(D,JSON.parse(sv));}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
@@ -131,12 +170,12 @@ function fsel(k){return '<select data-k="'+k+'">'+FONTS.map(function(n){return '
 function fontBlock(){return '<h2>Fonts</h2><label>Headline font</label>'+fsel("hFont")+'<label>Headline size</label><input type="range" min="14" max="36" value="'+D.hSize+'" data-k="hSize" data-num="1"><label>Other text font (names, posts, address)</label>'+fsel("bFont");}
 function panel(){
 var p='<div class="row"><button id="dl">⬇ Download Image</button><button class="g" id="pr">Print / PDF</button></div><h2>1. Logo</h2><input type="file" id="lf" accept="image/*"><div class="hint">Logo header la clear ah varum. Middle la blur watermark ah varum.</div>';
-p+='<label>Header logo size: '+D.logoSize+'px</label><input type="range" min="50" max="120" value="'+D.logoSize+'" data-k="logoSize" data-num="1">';
+p+='<label>Header logo size: '+D.logoSize+'px</label><input type="range" min="70" max="170" value="'+D.logoSize+'" data-k="logoSize" data-num="1">';
 p+='<label><input type="checkbox" data-k="wmOn"'+(D.wmOn?" checked":"")+'> Middle blur watermark</label>';
 p+='<label>Watermark visibility</label><input type="range" min="0.03" max="0.4" step="0.01" value="'+D.wmOpacity+'" data-k="wmOpacity" data-num="1">';
 p+='<label>Watermark blur</label><input type="range" min="0" max="10" step="0.5" value="'+D.wmBlur+'" data-k="wmBlur" data-num="1">';
 p+='<h2>2. Headline &amp; address</h2>';
-p+='<label>Headline</label><input type="text" data-k="headline" value="'+esc(D.headline)+'">';
+p+='<label>Headline line 1 (white)</label><input type="text" data-k="h1" value="'+esc(D.h1)+'"><label>Headline line 2 (gold)</label><input type="text" data-k="h2" value="'+esc(D.h2)+'">';
 p+='<label>Sub headline</label><input type="text" data-k="sub" value="'+esc(D.sub)+'">';
 p+='<label>Address</label><input type="text" data-k="address" value="'+esc(D.address)+'">';
 p+='<label>Mobile / E-mail line</label><input type="text" data-k="contact" value="'+esc(D.contact)+'">';
@@ -196,6 +235,19 @@ function dl(){var ov=document.getElementById('ov');ov.style.display='block';ov.i
 document.getElementById('ov').addEventListener('click',function(e){if(e.target.id==='cl')this.style.display='none';});
 function loadImg(src,cb){if(!src){cb(null);return;}var im=new Image();im.onload=function(){cb(im);};im.onerror=function(){cb(null);};im.src=src;}
 function dl(){var ov=document.getElementById('ov');ov.style.display='block';ov.innerHTML=msg('Image ready aagudhu, konjam wait pannunga...');if(!window.html2canvas){ov.innerHTML=msg('Image tool load aagala. Internet check panni thirumba try pannunga.');return;}var R={},PW=794;loadImg(D.logo,function(im){var fr=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();fr.then(function(){return html2canvas(document.getElementById('page'),{scale:2,useCORS:true,backgroundColor:null,windowWidth:1200,onclone:function(d){d.getElementById('fit').style.transform='none';var st=d.getElementById('stage');st.style.display='block';st.style.height='auto';var pg=d.getElementById('page');pg.style.background='transparent';pg.style.boxShadow='none';if(im){var pr=pg.getBoundingClientRect();PW=pr.width;var rc=function(el){var r=el.getBoundingClientRect();return{x:r.left-pr.left,y:r.top-pr.top,w:r.width,h:r.height};};var lg=d.querySelector('.lg'),wi=d.querySelector('.wm img'),wd=d.querySelector('.wm');R.lg=rc(lg);lg.style.visibility='hidden';if(wi){R.wm=rc(wi);wd.style.visibility='hidden';}}}});}).then(function(c){var k=c.width/PW,o=document.createElement('canvas');o.width=c.width;o.height=c.height;var x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);if(im&&R.wm){var r=R.wm,s=Math.min(r.w/im.width,r.h/im.height),dw=im.width*s,dh=im.height*s,x0=r.x+(r.w-dw)/2,y0=r.y+(r.h-dh)/2,pad=Math.ceil(D.wmBlur*3/s),b=document.createElement('canvas');b.width=im.width+pad*2;b.height=im.height+pad*2;var bx=b.getContext('2d');bx.filter='blur('+(D.wmBlur/s)+'px)';bx.drawImage(im,pad,pad);x.globalAlpha=D.wmOpacity;x.drawImage(b,(x0-pad*s)*k,(y0-pad*s)*k,b.width*s*k,b.height*s*k);x.globalAlpha=1;}x.drawImage(c,0,0);if(im&&R.lg){var L=R.lg,cx=(L.x+L.w/2)*k,cy=(L.y+L.h/2)*k,rr=L.w/2*k;x.save();x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=7*k;x.beginPath();x.arc(cx,cy,rr,0,6.2832);x.fillStyle='#fff';x.fill();x.restore();x.save();x.beginPath();x.arc(cx,cy,rr-3*k,0,6.2832);x.clip();var cw=L.w-6,s2=Math.min(cw/im.width,cw/im.height),w2=im.width*s2,h2=im.height*s2;x.drawImage(im,(L.x+3+(cw-w2)/2)*k,(L.y+3+(cw-h2)/2)*k,w2*k,h2*k);x.restore();}var u=o.toDataURL('image/png');ov.innerHTML='<div style="color:#fff;margin-bottom:10px">Download click pannunga. Phone la na image-a long press panni Save pannalam.</div><a download="letterhead.png" href="'+u+'" style="display:inline-block;background:#3a4bb5;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;margin:0 6px 12px">⬇ Download PNG</a><button id="cl">Close</button><br><img src="'+u+'" style="max-width:100%;max-height:80vh;background:#fff">';}).catch(function(){ov.innerHTML=msg('Image create aagala. Thirumba try pannunga.');});});}
+function shut(c,st){return '<svg viewBox="0 0 60 70" style="'+st+'"><path d="M30 60L8 10Q30 0 52 10Z" fill="'+c+'" stroke="#1d4fb8" stroke-width="1.5"/><ellipse cx="30" cy="62" rx="10" ry="7" fill="'+c+'" stroke="#1d4fb8" stroke-width="1.5"/><path d="M30 58L18 10M30 58L30 5M30 58L42 10" stroke="#8fb0e6" stroke-width="2" fill="none"/></svg>';}
+function page(){var S=D.logoSize,H=Math.max(160,S+40),G='#d4a017';
+var L=D.logo?'<img src="'+D.logo+'" alt="">':'<div class="ph">LOGO</div>';
+var h='<div class="hd2" style="height:'+H+'px;background:linear-gradient(100deg,'+D.headBg+' 0%,'+D.headBg+' 58%,#1566c0 100%)"><svg class="sw" viewBox="0 0 520 90" preserveAspectRatio="none"><path d="M0 90C150 80 320 70 520 20L520 90Z" fill="#2f86e0" opacity=".55"/><path d="M0 90C180 90 330 80 520 40L520 90Z" fill="#fff" opacity=".9"/><path d="M0 74C180 74 340 58 520 12" stroke="'+G+'" fill="none" stroke-width="2"/></svg><div class="lgw" style="width:'+S+'px;height:'+S+'px"><div class="ring"></div><div class="lg">'+L+'</div></div><div class="vl"></div><div class="t2"><div class="h1">'+esc(D.h1)+'</div><div class="h2">'+esc(D.h2)+'</div><div class="pl">'+esc(D.sub)+'</div></div>'+shut('#fff','position:absolute;right:22px;top:10px;width:52px;height:62px;transform:rotate(18deg);z-index:2')+'</div>';
+h+='<div class="ad" style="background:'+D.stripBg+'"><div class="ar"><svg width="13" height="16" viewBox="0 0 24 28"><path d="M12 0C6 0 2 4.5 2 10c0 7.5 10 18 10 18s10-10.5 10-18C22 4.5 18 0 12 0zm0 14a4 4 0 110-8 4 4 0 010 8z" fill="#1c2a4a"/></svg><span>'+esc(D.address)+'</span></div>'+(D.contact?'<div class="ac">'+esc(D.contact)+'</div>':'')+'</div>';
+var pl=lines(D.patrons);
+if(pl.length){var fs=pl.length<2?24:pl.length<4?17:14;h+='<div class="pat"><div class="bw"><i class="gl"></i><span class="bdg" style="background:linear-gradient(#2a62c9,'+D.tcol+')"><b>'+esc(D.patronsTitle)+'</b></span><i class="gl r"></i></div><div class="pn">'+pl.map(function(p){return '<span class="pp" style="font-size:'+fs+'px;color:'+D.ncol+'">'+esc(p.replace(/,$/,''))+'</span>';}).join('')+'</div></div>';}
+if(D.leaders.length){h+='<div class="ld2">'+D.leaders.map(function(x){return '<div class="li"><span class="rb" style="background:linear-gradient(#2a62c9,'+D.tcol+')"><b>'+esc(x.t)+'</b></span><div class="ln" style="color:'+D.ncol+'">'+esc(x.n)+'</div></div>';}).join('')+'</div>';}
+var sb=D.sections.map(function(s,i){return (i?'<div class="sp"></div>':'')+'<div class="sh" style="background:linear-gradient(90deg,'+D.tcol+',#5aa0e8)"><b>'+esc(s.t)+'</b></div>'+lines(s.names).map(function(n){return '<div class="sn"><i style="background:'+D.tcol+'"></i>'+esc(n)+'</div>';}).join('');}).join('');
+var wm=(D.logo&&D.wmOn)?'<div class="wm" style="opacity:'+D.wmOpacity+';filter:blur('+D.wmBlur+'px)"><img src="'+D.logo+'" alt=""></div>':'';
+h+='<div class="bd">'+wm+'<div class="sb">'+sb+'</div><div class="mn"><div class="dt">'+esc(D.dateLabel)+' <span class="dln"></span></div><div class="ct" style="font-size:'+D.cSize+'px;line-height:'+D.cLine+'">'+(D.content||'')+'</div></div></div>';
+h+='<svg class="ft" viewBox="0 0 794 60" preserveAspectRatio="none"><path d="M0 40C200 20 450 55 794 10L794 60L0 60Z" fill="'+D.headBg+'"/><path d="M0 34C200 14 450 49 794 4" stroke="'+G+'" stroke-width="2.5" fill="none"/></svg>'+shut('#fff','position:absolute;right:18px;bottom:20px;width:70px;height:84px;transform:rotate(-20deg);z-index:3');
+var pg=document.getElementById('page');pg.innerHTML=h;pg.style.setProperty('--hf',ff(D.hFont));pg.style.setProperty('--bf',ff(D.bFont));pg.style.setProperty('--hs',D.hSize+'px');fit();}
 panel();page();
 </script>
 </body>
