@@ -101,7 +101,7 @@ button.g{background:transparent;color:var(--ac)}
 .sn i{width:7px;height:7px;flex:none}
 .sp{border-bottom:1.5px solid #d4a017;margin:10px 0 12px}
 .dt{font-size:13px;font-weight:600;text-align:right}
-.dln{display:inline-block;width:110px;border-bottom:1px solid #222}
+.dln{display:inline-block;min-width:110px;padding:0 6px;text-align:center;border-bottom:1px solid #222}
 .ft{position:absolute;left:0;bottom:0;width:100%;height:60px;z-index:2}
 .bd{padding-bottom:62px}
 .tabs{display:none}
@@ -180,7 +180,7 @@ p+='<label>Headline line 1 (white)</label><input type="text" data-k="h1" value="
 p+='<label>Sub headline</label><input type="text" data-k="sub" value="'+esc(D.sub)+'">';
 p+='<label>Address</label><input type="text" data-k="address" value="'+esc(D.address)+'">';
 p+='<label>Mobile / E-mail line</label><input type="text" data-k="contact" value="'+esc(D.contact)+'">';
-p+='<label>Date label (blank na remove aagum)</label><input type="text" data-k="dateLabel" value="'+esc(D.dateLabel)+'">';
+p+='<label>Date label (Date :)</label><input type="text" data-k="dateLabel" value="'+esc(D.dateLabel)+'"><label>Date (line mela varum)</label><input type="text" placeholder="16-12-2026" data-k="dateVal" value="'+esc(D.dateVal)+'">';
 p+=fontBlock();p+='<h2>3. Colours</h2><div class="row"><div><label>Header</label><input type="color" data-k="headBg" value="'+D.headBg+'"></div><div><label>Address bar</label><input type="color" data-k="stripBg" value="'+D.stripBg+'"></div><div><label>Titles</label><input type="color" data-k="tcol" value="'+D.tcol+'"></div><div><label>Names</label><input type="color" data-k="ncol" value="'+D.ncol+'"></div></div>';
 p+='<h2>4. Patrons</h2><label>Heading</label><input type="text" data-k="patronsTitle" value="'+esc(D.patronsTitle)+'"><label>Names (oru line ku oru per)</label><textarea data-k="patrons">'+esc(D.patrons)+'</textarea>';
 p+='<h2>5. Top posts (Senior President, President, Secretary...)</h2>';
@@ -246,7 +246,7 @@ if(pl.length){var fs=pl.length<2?24:pl.length<4?17:14;h+='<div class="pat"><div 
 if(D.leaders.length){h+='<div class="ld2">'+D.leaders.map(function(x){return '<div class="li"><span class="rb" style="background:linear-gradient(#2a62c9,'+D.tcol+')"><b>'+esc(x.t)+'</b></span><div class="ln" style="color:'+D.ncol+'">'+esc(x.n)+'</div></div>';}).join('')+'</div>';}
 var sb=D.sections.map(function(s,i){return (i?'<div class="sp"></div>':'')+'<div class="sh" style="background:linear-gradient(90deg,'+D.tcol+',#5aa0e8)"><b>'+esc(s.t)+'</b></div>'+lines(s.names).map(function(n){return '<div class="sn"><i style="background:'+D.tcol+'"></i>'+esc(n)+'</div>';}).join('');}).join('');
 var wm=(D.logo&&D.wmOn)?'<div class="wm" style="opacity:'+D.wmOpacity+';filter:blur('+D.wmBlur+'px)"><img src="'+D.logo+'" alt=""></div>':'';
-h+='<div class="bd">'+wm+'<div class="sb">'+sb+'</div><div class="mn"><div class="dt">'+esc(D.dateLabel)+' <span class="dln"></span></div><div class="ct" style="font-size:'+D.cSize+'px;line-height:'+D.cLine+'">'+(D.content||'')+'</div></div></div>';
+h+='<div class="bd">'+wm+'<div class="sb">'+sb+'</div><div class="mn"><div class="dt">'+esc(D.dateLabel)+' <span class="dln">'+esc(D.dateVal||'')+'</span></div><div class="ct" style="font-size:'+D.cSize+'px;line-height:'+D.cLine+'">'+(D.content||'')+'</div></div></div>';
 h+='<img class="ft" alt="" src="'+ART.ft+'" style="height:auto;z-index:0">';
 var pg=document.getElementById('page');pg.innerHTML=h;pg.style.setProperty('--hf',ff(D.hFont));pg.style.setProperty('--bf',ff(D.bFont));pg.style.setProperty('--hs',D.hSize+'px');fit();}
 panel();page();
